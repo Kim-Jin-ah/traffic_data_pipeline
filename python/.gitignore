@@ -1,0 +1,20 @@
+# 컴파일 결과 / 에디터 설정
+*.class
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+
+# 원본·대용량 데이터 (출처는 README 참고, 저장소에는 올리지 않음)
+*.xlsx
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+seoul_traffic_with_link.csv
+seoul_traffic_data.csv
+road_link_coords.csv
+service_std_link_map.csv
+
+# 외부 라이브러리 (README의 안내대로 내려받음)
+lib/*.jar
