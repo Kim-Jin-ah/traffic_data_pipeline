@@ -40,7 +40,6 @@ cd java
 javac -cp ".;..\lib\json-20240303.jar" *.java
 java  -cp ".;..\lib\json-20240303.jar" Main_3
 ```
-(리눅스/맥에서는 클래스패스 구분자가 `;`가 아니라 `:`입니다.)
 
 - 정상 응답(200) 시 [mock-api](https://github.com/Kim-Jin-ah/mock-api)의 JSON을 수집·파싱합니다.
 - 응답이 200이 아니면 `gasan_traffic_master_summary.csv`로 자동 전환합니다.
