@@ -4,10 +4,6 @@
 import pandas as pd
 import geopandas as gpd
 
-# TODO(작성자 확인 필요): 아래 target_std_ids 를 만든 코드는 노션에 기록되어 있지 않음.
-#   Colab에서 실제로 실행한 코드로 교체할 것. (매핑표의 표준링크아이디를 문자열로 정리해 set으로 만든 값)
-# target_std_ids = set(...)
-
 shp_path = r"MOCT_LINK.shp"
 
 # 한글 DBF 인코딩 이슈가 있으면 encoding="cp949" 지정 가능
