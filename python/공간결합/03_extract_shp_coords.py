@@ -1,8 +1,26 @@
 # 03. 국토교통부 표준노드링크 SHP에서 필요한 표준링크만 추출하고, 구간 중간점 좌표(WGS84) 생성
-# 입력 : MOCT_LINK.shp (전체 1,583,274개 링크), target_std_ids (매핑표에 있는 표준링크 ID 집합)
+# 입력 : MOCT_LINK.shp (전체 1,583,274개 링크), 매핑표 xlsx, ids_s.txt (02에서 생성)
 # 출력 : road_link_coords.csv (11,003행) -> sql/01_road_link.sql 로 적재
 import pandas as pd
 import geopandas as gpd
+
+# 1) 매핑표에서 속도 파일에 등장하는 서비스링크의 표준링크아이디 추출
+#    ids_s : 02_check_link_id_system.py 에서 만든 속도 파일의 고유 링크아이디 집합(ids_s.txt)
+with open("ids_s.txt", encoding="utf-8") as f:
+    ids_s = set(line.strip() for line in f if line.strip())
+
+mp = pd.read_excel(
+    "서울특별시 교통소통 표준링크 매핑정보_20250306.xlsx",
+    sheet_name="data",
+    dtype=str,
+    engine="openpyxl",
+)
+mp["서비스링크"] = mp["서비스링크"].fillna("").str.strip()
+mp["표준링크아이디"] = mp["표준링크아이디"].fillna("").str.strip()
+
+matched_mp = mp[mp["서비스링크"].isin(ids_s) & (mp["표준링크아이디"] != "")]
+target_std_ids = set(matched_mp["표준링크아이디"].unique())
+print(f"필터링용 표준링크아이디 수: {len(target_std_ids):,}개")
 
 shp_path = r"MOCT_LINK.shp"
 
