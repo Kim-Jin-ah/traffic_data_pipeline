@@ -101,3 +101,7 @@ for col in mp.columns:
   hit = len(ids_s & ids_m)
   if hit > 0:
     print(f"[{col}] 매칭: {hit:,}개 ({hit / len(ids_s):.2%})")
+
+# 03_extract_shp_coords.py 에서 이어서 쓸 수 있도록 속도 파일의 고유 링크아이디를 저장
+with open("ids_s.txt", "w", encoding="utf-8") as f:
+    f.write("\n".join(sorted(ids_s)))
