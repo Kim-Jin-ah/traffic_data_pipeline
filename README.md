@@ -38,7 +38,7 @@ https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
 ```powershell
 cd java
 javac -cp ".;..\lib\json-20240303.jar" *.java
-java  -cp ".;..\lib\json-20240303.jar" Main_3
+java  -cp ".;..\lib\json-20240303.jar" Main_2 //Main_3
 ```
 
 - 정상 응답(200) 시 [mock-api](https://github.com/Kim-Jin-ah/mock-api)의 JSON을 수집·파싱합니다.
