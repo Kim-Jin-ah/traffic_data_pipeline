@@ -23,8 +23,8 @@ public class Main_2 {
 
         // 가상 로그인 운전자 프로필 세팅 (테스트를 위해 시뮬레이션 화면에서 직접 선택하도록 구현)
         System.out.println("\n[차량 인포테인먼트 시스템] 탑승자 프로필을 선택하세요.");
-        System.out.println("1. 김오토 회원님 (안전/적은 사고위험 선호형)");
-        System.out.println("2. 이외버 회원님 (효율/일정 최적화 선호형)");
+        System.out.println("1. 김내비 회원님 (안전/적은 사고위험 선호형)");
+        System.out.println("2. 이차량 회원님 (효율/일정 최적화 선호형)");
         System.out.print("선택 (1 또는 2): ");
         
         Scanner scanner = new Scanner(System.in);
@@ -32,9 +32,9 @@ public class Main_2 {
         
         DriverProfile currentDriver;
         if (userChoice == 1) {
-            currentDriver = new DriverProfile("USR_01", "김오토", "SAFETY");
+            currentDriver = new DriverProfile("USR_01", "김내비", "SAFETY");
         } else {
-            currentDriver = new DriverProfile("USR_02", "이외버", "FAST");
+            currentDriver = new DriverProfile("USR_02", "이차량", "FAST");
         }
 
         System.out.println("\n시동이 켜졌습니다. 실시간 가산디지털단지 모니터링 모듈이 작동합니다...\n");
