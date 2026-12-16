@@ -7,7 +7,7 @@ public class Main_2 {
         System.out.println("실시간 데이터 기반 차량 개인화 콘텐츠 서비스 가동");
         System.out.println("=========================================================================");
 
-        // 1. [STEP 3] 외부 공공 API 연동 및 데이터 수집/정제
+        // 1. [4단계] Mock API 연동 및 데이터 수집/정제
         TrafficApiService apiService = new TrafficApiService();
         List<Road> realtimeRoadList = apiService.fetchRealtimeTrafficData();
 
@@ -44,14 +44,21 @@ public class Main_2 {
             // 현재 차량이 가산디지털단지 내 도로들을 순회 주행한다고 가정
             double totalDelay = myCar.calculateDelayTime(road, currentHour, simulationSeconds);
             
-            // 공학적 임계치 설정: 지체 시간이 4분이 넘어가는 극심한 정체 구간을 시스템이 자동 격리(이슈 모니터링)
+            // 시연용 설정: 지체 시간이 4분이 넘어가는 극심한 정체 구간을 시스템이 자동 격리(이슈 모니터링)
             if (totalDelay >= 4.0) {
                 System.out.println("[위험 모니터링] 극심한 정체 구간 감지: " + road.getRoadName());
                 System.out.println("현재 실시간 지체 시간: " + String.format("%.2f", totalDelay) + "분 누적 중!");
+                
+                TrafficLight tl = road.getTrafficLight();
+                if (tl != null) {
+                    tl.updateStatus(simulationSeconds);
+                    System.out.println("현재 신호 상태: " + tl.getStatus());
+                }
+
                 System.out.println("-------------------------------------------------------------------------");
                 System.out.println("[" + currentDriver.getName() + "] 회원님 맞춤형 실시간 차량 콘텐츠");
                 
-                // 4. 운전자 성향별 비즈니스 로직 분기 및 클라이언트 연동 API 팝업 출력
+                // 4. 운전자 성향별 비즈니스 로직 분기 및 팝업 출력
                 if (currentDriver.getPreferenceType().equals("SAFETY")) {
                     System.out.println("   [안전 안내]: 회원님은 조금 느리더라도 안전한 주행을 선호하시는 성향입니다.");
                     System.out.println("   [제안]: 현재 " + road.getRoadName() + "은 사고 위험이 높습니다.");
@@ -65,15 +72,16 @@ public class Main_2 {
                     System.out.println("   [▶ 버튼2] 정체를 뚫고 바로 목적지로 직진하여 최적 경로를 탐색할까요?");
                 }
                 System.out.println("-------------------------------------------------------------------------");
-            
-                // 🌟 운전자가 버튼을 선택할 때까지 서버가 멈춰서 기다리는 대기 로직 (Client Sync)
+                
+                // 🚨 전과 바뀐 부분 🚨----------------------------
+                // 🌟 운전자가 버튼을 선택할 때까지 기다리는 대기 로직
                 System.out.print("차량 디스플레이에서 버튼을 선택하세요 (1 또는 2): ");
                 int actionChoice = scanner.nextInt();
                 
                 System.out.println("\n [백엔드 처리 결과]");
                 if (actionChoice == 1) {
                     if (currentDriver.getPreferenceType().equals("SAFETY")) {
-                        System.out.println("[안전 케어 발동] 정체 완화 우회 도로 셋팅 완료! 사고 위험도가 35% 감소합니다.");
+                        System.out.println("[안전 케어 발동] 정체 완화 우회 도로 셋팅 완료! 사고 위험도가 감소할 경로로 안내합니다.");
                     } else {
                         System.out.println("[스마트 스케줄링 발동] 내비게이션 목적지가 인근 마트로 자동 전환됩니다. 예정 장보기 일정을 수행합니다.");
                     }
@@ -89,7 +97,8 @@ public class Main_2 {
         
         scanner.close();
         System.out.println("=========================================================================");
-        System.out.println("시뮬레이션 로그 생성 및 클라이언트 데이터 연동 파이프라인 정상 종료");
+        System.out.println("시뮬레이션 로그 생성 및 정상 종료");
         System.out.println("=========================================================================");
+    
     }
 }
