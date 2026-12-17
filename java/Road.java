@@ -7,10 +7,11 @@ public class Road {
     private double speed18;       // 18시 평균 속도 (km/h)
     private double speed19;       // 19시 평균 속도 (km/h)
 
-    // 도로의 신호등 객체
+    // ⭐ [추가] 이 도로의 끝에 서 있는 신호등 객체
     private TrafficLight trafficLight;
 
     // 생성자 -------------------------------------------------------
+    // ⭐ [추가] 마지막에 신호등 주입으로 생성자 업데이트
     public Road(String roadName, String dayOfWeek, double speed08, double speed09, double speed18, double speed19, TrafficLight trafficLight) {
         this.roadName = roadName;
         this.dayOfWeek = dayOfWeek;
@@ -34,7 +35,7 @@ public class Road {
     }
 
     // Getter -------------------------------------------------------
-    // 외부에서 이 도로의 신호등 상태를 확인할 수 있는 Getter 추가
+    // ⭐ [추가] 외부에서 이 도로의 신호등 상태를 확인할 수 있는 Getter 주입하여 Getter 업데이트
     public TrafficLight getTrafficLight() { return trafficLight; }
     public String getRoadName() { return roadName; }
     public String getDayOfWeek() { return dayOfWeek; }
