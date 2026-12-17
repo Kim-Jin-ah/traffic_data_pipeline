@@ -19,4 +19,8 @@ public class Mart {
     public String getMartName() { return martName; }
     public int getCloseHour() { return closeHour; }
     public int getPeakCongestionHour() { return peakCongestionHour; }
+    // 영업 중이고 혼잡 시간이 아니면 추천 가능
+    public boolean isRecommendable(int currentHour) {
+        return currentHour < getCloseHour() && currentHour != getPeakCongestionHour();
+    }
 }
