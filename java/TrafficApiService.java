@@ -1,3 +1,6 @@
+ // 정상: `[외부 API] 실시간 교통 데이터 동적 수집 완료.`
+ // 폴백: `[API 통신 경고] … 404` → `[백업 로드 완료]`
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.InputStreamReader;
@@ -11,8 +14,8 @@ import org.json.JSONObject;
 
 public class TrafficApiService {
     /**
-     * 외부 실시간 공공 API 연동 및 데이터 가공/정제 메서드
-     * @return 실시간 교통 정보가 반영된 가공된 Road 객체 리스트
+     * Mock API 연동 및 데이터 가공/정제 메서드
+     * @return 교통 정보가 반영된 가공된 Road 객체 리스트
      */
     public List<Road> fetchRealtimeTrafficData() {
         List<Road> realTimeRoads = new ArrayList<>();
@@ -60,7 +63,8 @@ public class TrafficApiService {
             } else {
                 System.out.println("[API 통신 경고] HTTP 응답 코드: " + responseCode + " (서버 연결 불가)");
             }
-            
+        
+        // 🚨 전과 바뀐 부분 🚨----------------------------
         } catch (Exception e) {
             System.out.println("[내외 통신 에러] API 서버 예외 발생: " + e.getMessage());
         }
@@ -79,7 +83,7 @@ public class TrafficApiService {
                 double s08 = Double.parseDouble(st.nextToken());
                 double s09 = Double.parseDouble(st.nextToken());
                 double s18 = Double.parseDouble(st.nextToken());
-                double s19 = Double.parseDouble(st.nextToken());
+                double s19 = Double.parseDouble(st.nextToken()ㄹ);
                 
                 TrafficLight tl = roadName.contains("10길") ? 
                     new TrafficLight("TL_10GIL", 40, 100) : new TrafficLight("TL_MAIN", 60, 80);
@@ -92,10 +96,15 @@ public class TrafficApiService {
             }
             System.out.println("[백업 로드 완료] 로컬 마스터 데이터를 기반으로 차량 컨텐츠 서비스를 정상 구동합니다.");
         } catch (Exception ex) {
-            System.out.println("백업 데이터 로드 실패: " + ex);
+            System.out.println("백업 데이터 로드 실패");
             System.out.println("현재 실행 위치: " + System.getProperty("user.dir"));
         }
         
         return realTimeRoads;
     }
 }
+
+// 컴파일 실행 때 jar 알려주기
+// cd C:\Users\ASUS\.vscode\GasanTrafficSimulator\src
+// javac -cp ".;..\lib\json-20240303.jar" *.java
+// java  -cp ".;..\lib\json-20240303.jar" Main_3 또는 Main_2
