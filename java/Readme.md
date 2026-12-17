@@ -4,8 +4,7 @@
 ## 코드 구성
 | 파일 | 구분 | 역할 |
 |---|---|---|
-| Road, TrafficLight | 기존 코드 재사용 | 도로 속도, 신호 상태 |
-| Vehicle | 재사용 후 수정 | 지체 시간 계산 (신호 대기 중복 제거) |
+| Road, TrafficLight, Vehicle | 기존 코드 재사용 | 도로 속도, 신호 상태 | 지체 시간 계산 (신호 대기 중복 제거) |
 | TrafficApiService | 신규 | Mock API 연동, 실패 시 CSV 전환 |
 | DriverProfile | 신규 | 운전자 성향 |
 | Mart | 신규 | 마트 정보 저장 |
