@@ -83,7 +83,7 @@ public class TrafficApiService {
                 double s08 = Double.parseDouble(st.nextToken());
                 double s09 = Double.parseDouble(st.nextToken());
                 double s18 = Double.parseDouble(st.nextToken());
-                double s19 = Double.parseDouble(st.nextToken()ㄹ);
+                double s19 = Double.parseDouble(st.nextToken());
                 
                 TrafficLight tl = roadName.contains("10길") ? 
                     new TrafficLight("TL_10GIL", 40, 100) : new TrafficLight("TL_MAIN", 60, 80);
