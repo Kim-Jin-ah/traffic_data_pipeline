@@ -48,8 +48,8 @@ https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
 ```powershell
 cd java
 javac -cp ".;..\lib\json-20240303.jar" *.java
-java  -cp ".;..\lib\json-20240303.jar" Main_2 //Main_3
-```
+java -cp ".;..\lib\json-20240303.jar" Main_2   # 정체 구간 안내
+java -cp ".;..\lib\json-20240303.jar" Main_3   # 퇴근길 맞춤 안내
 
 - 정상 응답(200) 시 [mock-api](https://github.com/Kim-Jin-ah/mock-api)의 JSON을 수집·파싱합니다.
 - 응답이 200이 아니면 `gasan_traffic_master_summary.csv`로 자동 전환합니다.
