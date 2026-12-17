@@ -42,8 +42,6 @@ CREATE TABLE seoul_traffic_linked (
   KEY idx_road_day (`도로명`, `요일`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-TRUNCATE TABLE seoul_traffic_linked;
-
 LOAD DATA LOCAL INFILE '/path/to/data/seoul_traffic_with_link.csv'
 INTO TABLE seoul_traffic_linked
 CHARACTER SET utf8mb4
